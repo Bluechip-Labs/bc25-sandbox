@@ -206,7 +206,7 @@ async function btcSeries() {
     "btc_daily.json": JSON.stringify(btc)
   };
   fs.mkdirSync(DATA_DIR, { recursive: true }); fs.mkdirSync(PROOF_DIR, { recursive: true });
-  const proof = ["BC25 Market Mode data — SHA-256 of each published file", "as_of " + current.as_of_date + " · generated_at_utc " + current.generated_at_utc, ""];
+  const proof = ["BC25 Market Mode data — SHA-256 of each published file", "as_of " + current.as_of_date + " - generated_at_utc " + current.generated_at_utc, ""];
   for (const [name, body] of Object.entries(files)) {
     const tmp = path.join(DATA_DIR, name + ".tmp");
     fs.writeFileSync(tmp, body); fs.renameSync(tmp, path.join(DATA_DIR, name));

@@ -31,4 +31,4 @@ for (const p of pit) {
   if (resim.get(p.date) !== p.regime) rows.push(p.date + "," + p.regime + "," + resim.get(p.date));
 }
 fs.writeFileSync(OUT, rows.join("\n") + "\n");
-console.log("pit_diagnostic: latest run " + latest + " · compared " + compared + " days · mismatches " + (rows.length - 1) + " -> " + OUT);
+console.log("pit_diagnostic: latest run " + latest + " - compared " + compared + " days - mismatches " + (rows.length - 1) + " -> " + OUT);

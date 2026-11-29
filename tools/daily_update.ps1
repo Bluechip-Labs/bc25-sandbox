@@ -13,6 +13,16 @@
 #>
 $ErrorActionPreference = "Stop"
 
+# Git housekeeping safety for an unattended run:
+#  - GIT_ASK_YESNO=false: if Git for Windows can't delete a file (OneDrive or another
+#    program holding it), answer "no" automatically instead of waiting forever at
+#    "Deletion of directory ... failed. Should I try again? (y/n)".
+#  - $GitNoAuto: skip Git's automatic cleanup (gc / maintenance) during the nightly
+#    commit + push, which is what tried to delete those folders. Run "git gc" by hand
+#    now and then instead, ideally with OneDrive sync paused.
+$env:GIT_ASK_YESNO = "false"
+$GitNoAuto = @("-c", "gc.auto=0", "-c", "maintenance.auto=false")
+
 $Sandbox = "C:\Users\elite\OneDrive\Documents\BC25_Sandbox"
 $Engine  = "C:\Users\elite\OneDrive\Desktop\crypto_index"
 $EngineRun = Join-Path $Engine "run_xv31.ps1"
@@ -65,10 +75,16 @@ try {
   Set-Location $Sandbox
   if (git status --porcelain -- stageb.json market-mode/data proofs) {
     $asof = (& node -e "process.stdout.write(require('./stageb.json').asof)")
-    git add stageb.json nav_ledger.json market-mode/data proofs
-    git commit -m "data: refresh Stage B snapshot (asof $asof)" | Out-Null
-    git push | Out-Null
-    Log "pushed stageb.json + nav_ledger.json (asof $asof)"
+    git @GitNoAuto add stageb.json nav_ledger.json market-mode/data proofs
+    if ($LASTEXITCODE -ne 0) { throw "git add failed (exit $LASTEXITCODE)" }
+    git @GitNoAuto commit -m "data: refresh Stage B snapshot (asof $asof)" | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "git commit failed (exit $LASTEXITCODE)" }
+    $prevEAP = $ErrorActionPreference; $ErrorActionPreference = "Continue"   # git prints progress on stderr
+    $pushOut = git @GitNoAuto push origin main 2>&1 | ForEach-Object { "$_" }
+    $pushExit = $LASTEXITCODE; $ErrorActionPreference = $prevEAP
+    $pushOut | ForEach-Object { Log "  git: $_" }
+    if ($pushExit -ne 0) { throw "git push failed (exit $pushExit) - commit is saved locally; run 'git push origin main' by hand" }
+    Log "pushed stageb.json + nav_ledger.json + Market Mode data (asof $asof)"
   } else {
     Log "stageb.json unchanged - nothing to publish"
   }
