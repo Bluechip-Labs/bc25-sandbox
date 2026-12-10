@@ -48,7 +48,9 @@
   /* header */
   header.top{display:flex;align-items:center;gap:28px;padding:22px 32px;max-width:1540px;width:100%;margin:0 auto}
   .brand{display:flex;align-items:center;gap:10px;flex:none}
-  .brand img{width:34px;height:34px;object-fit:contain}
+  /* Official Bluechip Defender logo (white, transparent) used as a mask so it takes the text color:
+     white on dark, navy-black on light. Source: brand/BlueChip-Logo-White-Transparent.png */
+  .brand .logo{width:34px;height:34px;flex:none;background:var(--fg);-webkit-mask:url(/bluechip-defender-logo.png) center/contain no-repeat;mask:url(/bluechip-defender-logo.png) center/contain no-repeat}
   .brand .wm{font-weight:800;font-size:19px;letter-spacing:.06em;text-transform:uppercase;line-height:1}
   .brand .wm span{color:var(--gold)}
   nav.main{display:flex;align-items:center;gap:6px}
@@ -153,7 +155,7 @@
 
 <header class="top">
   <a class="brand" href="/" aria-label="Bluechip Defender home">
-    <img src="/bluechip-defender-logo.png" alt="">
+    <span class="logo" role="img" aria-label="Bluechip Defender logo"></span>
     <span class="wm">Bluechip <span>Defender</span></span>
   </a>
   <nav class="main" aria-label="Main">
