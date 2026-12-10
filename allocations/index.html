@@ -176,7 +176,7 @@
   .bk-l i{width:10px;height:10px;border-radius:50%;flex:none}
   .bk-l .t{font-weight:600;flex:1;min-width:0}
   .bk-l .p{font-variant-numeric:tabular-nums;font-weight:500}
-  .bk-l .o{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);width:48px;text-align:right}
+  .bk-l .o{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);width:54px;text-align:right}
   .bk-empty{color:var(--muted);font-size:13px;text-align:center;padding:10px 0}
   .anote{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin:16px 4px 0}
 </style>
@@ -212,7 +212,7 @@
       <div class="modebox"><div class="k">Current mode</div><div class="v"><i id="regDot"></i><span id="regTxt">—</span></div></div>
     </div>
     <div class="card" id="allocCard"><div class="bk-empty">Loading the latest allocation…</div></div>
-    <div class="anote"><span>Left %: share within the basket · right %: share of all of BC25. Hover a coin to highlight it.</span><span>Updated nightly after the engine run.</span></div>
+    <div class="anote"><span>Left %: share within the basket · right %: share of all of BC25 (to 0.01%). Hover a coin to highlight it.</span><span>Updated nightly after the engine run.</span></div>
   </div>
 </main>
 
@@ -279,7 +279,7 @@
       items.forEach(function(it){it.c=COINCOL[it.t]||ALTPAL[(ai++)%ALTPAL.length];});
       var body=items.length&&tot>0
         ? donutSVG(items,tot,fmt(share)+"%","OF BC25")+'<div class="bk-l">'+items.map(function(it,i){
-            return '<div class="li" data-i="'+i+'"><i style="background:'+it.c+'"></i><span class="t">'+it.t+'</span><span class="p">'+fmt(it.w/tot*100)+'%</span><span class="o">'+fmt(it.w/all*100)+'%</span></div>';}).join("")+'</div>'
+            return '<div class="li" data-i="'+i+'"><i style="background:'+it.c+'"></i><span class="t">'+it.t+'</span><span class="p">'+fmt(it.w/tot*100)+'%</span><span class="o">'+fmt(it.w/all*100,2)+'%</span></div>';}).join("")+'</div>'
         : '<div class="bk-empty">Nothing held in this basket today.</div>';
       return '<div class="bk'+b[4]+'" style="--bkc:'+b[2]+';--bkc2:'+b[3]+'"><div class="bk-h"><b>'+b[1]+'</b><span>'+fmt(share)+'% of BC25</span></div><div class="bk-b">'+body+'</div></div>';
     }).join("");
