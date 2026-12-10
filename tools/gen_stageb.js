@@ -117,7 +117,7 @@ for (let i = 1; i < w.header.length; i++){
   if (NOT_COIN[id]) continue;
   const val = parseFloat(wLast[i]);
   if (isFinite(val) && val > 0.0005){
-    weights.push({ id, label: LABEL[id] || id.toUpperCase().slice(0,5), w: round(val * 100, 1) });
+    weights.push({ id, label: LABEL[id] || id.toUpperCase().slice(0,5), w: round(val * 100, 4) });   // keep precision: pages round for display, so basket totals add up exactly
   }
 }
 weights.sort((a, b) => b.w - a.w);
