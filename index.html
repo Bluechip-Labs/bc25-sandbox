@@ -64,6 +64,9 @@
   .simdot{width:10px;height:10px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 3px rgba(245,165,36,.18)}
   .hdr-r .bal{color:var(--muted)}
   .hdr-r .bal b{color:var(--fg);font-weight:600}
+  .hdr-r .back-site{display:inline-flex;align-items:center;gap:6px;margin-right:8px;padding:7px 14px;border-radius:999px;background:var(--pill);color:var(--fg);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+  .hdr-r .back-site:hover{background:var(--pill-hover)}
+  @media(max-width:900px){.hdr-r .back-site{display:none}}
 
   /* swap card */
   main{flex:1;display:flex;flex-direction:column;align-items:center;padding:42px 16px 80px}
@@ -165,6 +168,7 @@
     <a class="soon" aria-disabled="true" title="Coming soon">Docs<i>Soon</i></a>
   </nav>
   <div class="hdr-r">
+    <a class="back-site" href="https://bc25defender.io/">&larr; Back to website</a>
     <span class="simdot" aria-hidden="true"></span>
     <span>Simulation</span>
     <span class="bal">· <b class="tnum" id="hdrBal">—</b> test USDC</span>
