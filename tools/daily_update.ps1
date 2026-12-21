@@ -80,6 +80,17 @@ try {
     git @GitNoAuto commit -m "data: refresh Stage B snapshot (asof $asof)" | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "git commit failed (exit $LASTEXITCODE)" }
     $prevEAP = $ErrorActionPreference; $ErrorActionPreference = "Continue"   # git prints progress on stderr
+    # Bring in any commits made on GitHub since the last run (e.g. page edits pushed
+    # from another computer or session) so the push isn't rejected as "fetch first".
+    # The nightly commit only touches data files, so this rebase applies cleanly.
+    $pullOut = git @GitNoAuto pull --rebase --autostash origin main 2>&1 | ForEach-Object { "$_" }
+    $pullExit = $LASTEXITCODE
+    $pullOut | ForEach-Object { Log "  git: $_" }
+    if ($pullExit -ne 0) {
+      git @GitNoAuto rebase --abort 2>&1 | Out-Null
+      $ErrorActionPreference = $prevEAP
+      throw "git pull --rebase failed (exit $pullExit) - local commit kept; resolve with 'git pull --rebase origin main' by hand"
+    }
     $pushOut = git @GitNoAuto push origin main 2>&1 | ForEach-Object { "$_" }
     $pushExit = $LASTEXITCODE; $ErrorActionPreference = $prevEAP
     $pushOut | ForEach-Object { Log "  git: $_" }
