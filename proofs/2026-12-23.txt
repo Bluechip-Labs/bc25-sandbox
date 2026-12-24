@@ -1,0 +1,7 @@
+BC25 Market Mode data — SHA-256 of each published file
+as_of 2026-12-23 - generated_at_utc 2026-12-24T02:20:02.851309+00:00
+
+1f9a94f70e6ae711b811ba2654e499e0960583db265831839def065b90efa84f  market-mode/data/current.json
+4aeebc52f70b831739a6fc9c4f99912a0292b179f085b450000590ce8c55a5ed  market-mode/data/mode_history.json
+3a1fb34e8670bba97a8a5472ecbad1e7a89967d6797a0015e8ffa9cc1ccacf71  market-mode/data/mode_changes.json
+5a6da4fa7402bdd2209e79064ab02a7959d77ce0280871a17e7114e83ab80f84  market-mode/data/btc_daily.json
