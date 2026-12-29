@@ -1,9 +1,9 @@
 {
- "as_of_date": "2026-12-27",
- "generated_at_utc": "2026-12-28T02:20:58.507459+00:00",
+ "as_of_date": "2026-12-28",
+ "generated_at_utc": "2026-12-29T02:20:52.681692+00:00",
  "regime": "bear_preservation",
  "regime_since": "2026-11-06",
- "days_in_regime": 52,
+ "days_in_regime": 53,
  "safety_mode": "safe",
  "baskets": {
   "defensive_pct": 87.5,
