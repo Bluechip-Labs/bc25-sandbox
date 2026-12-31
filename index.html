@@ -67,6 +67,18 @@
   .hdr-r .back-site{display:inline-flex;align-items:center;gap:6px;margin-right:8px;padding:7px 14px;border-radius:999px;background:var(--pill);color:var(--fg);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
   .hdr-r .back-site:hover{background:var(--pill-hover)}
   @media(max-width:900px){.hdr-r .back-site{display:none}}
+  /* BaseVibe button beside the logo (same as bc25defender.io) */
+  .bv-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;min-height:44px;padding:5px 11px 5px 7px;border-radius:13px;border:1px solid rgba(255,255,255,.18);background:#0a092c;color:#fff;font-weight:600;font-size:12px;line-height:1.2;letter-spacing:-.01em;transition:background .18s,box-shadow .18s}
+  .bv-btn:hover{background:#17154d;box-shadow:0 0 0 2px rgba(255,106,26,.4)}
+  .bv-btn img{width:28px;height:28px;display:block;flex:none;mix-blend-mode:lighten}
+  .bv-text{white-space:nowrap}.bv-text small{display:block;margin-top:2px;font-size:11px;font-weight:500;letter-spacing:0;color:#ffc48a}
+  .bv-fire{width:18px;height:18px;flex:none}
+  .hdr-r .bal{white-space:nowrap}
+  @media(min-width:641px) and (max-width:1340px){.bv-btn{line-height:1.15}.bv-text span{display:block}.bv-text small{font-size:10.5px}}
+  @media(max-width:1500px){.hdr-r .bal{display:none}}
+  @media(max-width:1270px){header.top{flex-wrap:wrap;gap:14px 20px}nav.main{order:3;width:100%;overflow-x:auto}}
+  @media(max-width:640px){.bv-btn{order:2;width:100%;font-size:14px}}
+  @media(max-width:359px){.bv-btn{font-size:12.5px}}
 
   /* swap card */
   main{flex:1;display:flex;flex-direction:column;align-items:center;padding:42px 16px 80px}
@@ -161,6 +173,7 @@
     <span class="logo" role="img" aria-label="Bluechip Defender logo"></span>
     <span class="wm">Bluechip <span>Defender</span></span>
   </a>
+  <a class="bv-btn" href="https://basevibe.bc25defender.io/" target="_blank" rel="noopener"><img src="/brand/basevibe.webp" alt="" width="96" height="96"/><span class="bv-text"><span>Trade the hottest </span><span>coins on BaseVibe</span><small>Real trading, separate app</small></span><svg class="bv-fire" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff6a1a" d="M12.6 1.5c.5 3.4-1 5.1-2.7 7-.6-.9-.9-1.8-.9-2.9C6 7.900 4 11 4 14.300 4 18.900 7.600 22.500 12 22.500s8-3.600 8-8.200c0-5.200-3.200-9.600-7.400-12.800z"/><path fill="#ffd23f" d="M12.200 11.500c.2 1.900-2.900 3.300-2.900 6 0 1.800 1.200 3.200 2.800 3.200s2.900-1.300 2.900-3.100c0-2.400-1.300-4.400-2.800-6.100z"/></svg></a>
   <nav class="main" aria-label="Main">
     <a href="/" class="active" aria-current="page">Swap</a>
     <a href="/allocations/">Allocations</a>
