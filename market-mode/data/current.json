@@ -1,9 +1,9 @@
 {
- "as_of_date": "2026-12-28",
- "generated_at_utc": "2026-12-29T02:20:52.681692+00:00",
+ "as_of_date": "2026-12-31",
+ "generated_at_utc": "2027-01-01T03:34:29.761235+00:00",
  "regime": "bear_preservation",
  "regime_since": "2026-11-06",
- "days_in_regime": 53,
+ "days_in_regime": 56,
  "safety_mode": "safe",
  "baskets": {
   "defensive_pct": 87.5,
@@ -34,12 +34,12 @@
   {
    "asset": "TRX",
    "id": "tron",
-   "pct": 3.87
+   "pct": 4.06
   },
   {
    "asset": "ZEC",
    "id": "zcash",
-   "pct": 3.84
+   "pct": 3.65
   },
   {
    "asset": "BTC",
@@ -57,9 +57,9 @@
    "pct": 1.29
   },
   {
-   "asset": "BNB",
-   "id": "binancecoin",
-   "pct": 0.14
+   "asset": "HYPE",
+   "id": "hyperliquid",
+   "pct": 0.18
   }
  ],
  "record_start": "2026-07-25",
