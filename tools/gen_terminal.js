@@ -20,7 +20,7 @@
  *   <sandbox>/proofs/<as_of>.txt                 (SHA-256 of each file above)
  *
  * BTC/USD: CoinGecko daily price (00:00 UTC), fetched here, server-side. The demo API key is
- * read from env COINGECKO_DEMO_API_KEY (set by the engine runner) and never written anywhere.
+ * read from env COINGECKO_PRO_API_KEY (or COINGECKO_DEMO_API_KEY), set by the engine runner, and never written anywhere.
  *
  * Exit codes: 0 ok · 1 validation / fetch failure (nothing written).
  * Usage: node tools/gen_terminal.js
@@ -148,10 +148,12 @@ async function btcSeries() {
   if (fs.existsSync(BTC_FP)) JSON.parse(fs.readFileSync(BTC_FP, "utf8")).forEach(p => have.set(p.date, p.close));
   if (process.env.BC25_BTC_SKIP_FETCH === "1") { log("WARNING: BTC fetch skipped (dev mode)"); }
   else {
-    const key = process.env.COINGECKO_DEMO_API_KEY;
-    if (!key) throw new Error("COINGECKO_DEMO_API_KEY not set");
-    const j = await getJson("https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=365&interval=daily",
-                            { "x-cg-demo-api-key": key });
+    // Paid plan (Dec 2026): Pro key -> pro-api host + Pro header. Demo key still supported.
+    const proKey = process.env.COINGECKO_PRO_API_KEY, demoKey = process.env.COINGECKO_DEMO_API_KEY;
+    if (!proKey && !demoKey) throw new Error("no CoinGecko key set (COINGECKO_PRO_API_KEY or COINGECKO_DEMO_API_KEY)");
+    const host = proKey ? "https://pro-api.coingecko.com" : "https://api.coingecko.com";
+    const hdr = proKey ? { "x-cg-pro-api-key": proKey } : { "x-cg-demo-api-key": demoKey };
+    const j = await getJson(host + "/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=365&interval=daily", hdr);
     if (!j || !Array.isArray(j.prices) || j.prices.length < 30) throw new Error("unexpected CoinGecko response");
     let n = 0;
     for (const [ms, px] of j.prices) {
